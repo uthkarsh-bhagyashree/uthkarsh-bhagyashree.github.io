@@ -53,7 +53,9 @@ const KN = {
   thanks: 'ಧನ್ಯವಾದಗಳು, ತಮ್ಮ ಉತ್ತರ ನಮಗೆ ತಲುಪಿದೆ. ತಮ್ಮನ್ನು ಸ್ವಾಗತಿಸಲು ಕಾತುರರಾಗಿದ್ದೇವೆ.',
   wedWk: 'ಸೋಮವಾರ', recWk: 'ಬುಧವಾರ', monYear: 'ಡಿಸೆಂಬರ್ 2026', wedPlace: 'ಬಾಗಲಕೋಟೆ', recPlace: 'ಬೆಂಗಳೂರು',
   withLove: 'ಪ್ರೀತಿ ಹಾಗೂ ಆಶೀರ್ವಾದಗಳೊಂದಿಗೆ',
-  presence: '', families: 'ಆದ್ಯ ಹಾಗೂ ದೇಶಪಾಂಡೆ ಕುಟುಂಬಗಳ ಪರವಾಗಿ ಪ್ರೀತಿಯಿಂದ', familiesB: 'ದೇಶಪಾಂಡೆ ಹಾಗೂ ಆದ್ಯ ಕುಟುಂಬಗಳ ಪರವಾಗಿ ಪ್ರೀತಿಯಿಂದ'
+  presence: '', families: 'ಆದ್ಯ ಹಾಗೂ ದೇಶಪಾಂಡೆ ಕುಟುಂಬಗಳ ಪರವಾಗಿ ಪ್ರೀತಿಯಿಂದ', familiesB: 'ದೇಶಪಾಂಡೆ ಹಾಗೂ ಆದ್ಯ ಕುಟುಂಬಗಳ ಪರವಾಗಿ ಪ್ರೀತಿಯಿಂದ',
+  // wedding-only version (no reception)
+  celSubW: 'ಸೋಮವಾರ, 28 ಡಿಸೆಂಬರ್ 2026 · ಬಾಗಲಕೋಟೆ', heroDateW: '28 ಡಿಸೆಂಬರ್ 2026 · ಬಾಗಲಕೋಟೆ'
 };
 const EN = {};
 $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (!(k in EN)) EN[k] = el.innerHTML; });

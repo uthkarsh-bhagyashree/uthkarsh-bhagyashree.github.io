@@ -407,7 +407,7 @@ gsap.fromTo('.tl-thread i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrig
 const drapeOpen = () => (innerWidth / innerHeight < 0.85 ? 94 : 82);
 const lamp = $('.lamp');
 // the browser itself holds the stage in place (CSS sticky), so the curtains can never drift off the screen on phones
-gsap.timeline({ scrollTrigger: { trigger: '#rsvp', start: 'top top', end: () => '+=' + $('.rsvp-hold').offsetHeight, scrub: 0.6, invalidateOnRefresh: true,
+if ($('#rsvp')) gsap.timeline({ scrollTrigger: { trigger: '#rsvp', start: 'top top', end: () => '+=' + $('.rsvp-hold').offsetHeight, scrub: 0.6, invalidateOnRefresh: true,
     onUpdate: s => lamp.classList.toggle('lit', s.progress > 0.62) } })
   .fromTo('.drape-l', { xPercent: () => (innerWidth / innerHeight < 0.6 ? -1 : -18) }, { xPercent: () => -drapeOpen(), ease: 'power2.inOut', duration: 1 }, 0.05)
   .fromTo('.drape-r', { xPercent: () => (innerWidth / innerHeight < 0.6 ? 1 : 18) }, { xPercent: () => drapeOpen(), ease: 'power2.inOut', duration: 1 }, 0.05)
@@ -430,7 +430,7 @@ new IntersectionObserver((es, ob) => es.forEach(e => {
   if (e.intersectionRatio > 0.55 && !finPlayed) { finPlayed = true; ob.disconnect(); const o = { p: 0 }; gsap.to(o, { p: 1, duration: REDUCED ? 0.01 : 4.2, ease: 'none', onUpdate: () => finRender(o.p) }); revealCard(); }
 }), { threshold: [0, 0.55, 0.8] }).observe(fin);
 // get the closing scene's pictures ready while guests are still at the RSVP, so it opens without a stall on phones
-new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); warm([...fin.querySelectorAll('img')]); } }, { rootMargin: '100% 0px' }).observe($('#rsvp'));
+new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); warm([...fin.querySelectorAll('img')]); } }, { rootMargin: '100% 0px' }).observe($('#rsvp') || fin);
 
 function akshata(el) {
   const box = el.querySelector('.akshata'); if (!box) return; const w = box.offsetWidth, h = box.offsetHeight;
@@ -628,6 +628,7 @@ function buildMsg() {
 function updatePreview() {}
 const sendLabel = () => sendBtn.querySelector('span');
 const T = k => (LANG === 'kn' ? { send: 'ಕಳುಹಿಸಿ', sent: 'ಸ್ವೀಕರಿಸಲಾಗಿದೆ', resend: 'ಬದಲಾವಣೆ ಕಳುಹಿಸಿ' } : { send: 'Send RSVP', sent: 'Received', resend: 'Send an update' })[k];
+if (form) {
 let sentOnce = false;
 try { sentOnce = !!localStorage.getItem('rsvp-sent'); } catch (e) {}
 if (sentOnce) { const l = sendLabel(); l.removeAttribute('data-i18n'); l.textContent = T('resend'); }
@@ -642,6 +643,7 @@ form.addEventListener('submit', e => {
   $('.thanks').hidden = false; chime(); burst(sendBtn);
   setTimeout(() => { sendBtn.disabled = false; l.textContent = T('resend'); }, 4000);
 });
+}
 function burst(from) {
   if (REDUCED) return; const r = from.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   const box = document.createElement('div'); box.className = 'burst'; document.body.appendChild(box);
